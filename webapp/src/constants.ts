@@ -72,6 +72,12 @@ class Constants {
             telemetryName: TelemetryActions.ImportTodoist,
             href: Constants.archiveHelpPage + '#import-from-todoist',
         },
+        {
+            id: 'csv',
+            displayName: 'CSV',
+            telemetryName: TelemetryActions.ImportCSV,
+            href: '', // special handling
+        },
     ]
 
     static readonly languages = [

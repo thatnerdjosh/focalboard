@@ -11,6 +11,8 @@ import {useAppDispatch, useAppSelector} from '../../store/hooks'
 import {storeLanguage} from '../../store/language'
 import {patchProps, getMe} from '../../store/users'
 import {getCurrentTeam, Team} from '../../store/teams'
+import {getCurrentBoard} from '../../store/boards'
+import {Board} from '../../blocks/board'
 import {IUser, UserConfigPatch} from '../../user'
 import octoClient from '../../octoClient'
 import {UserSettings} from '../../userSettings'
@@ -30,6 +32,7 @@ const GlobalHeaderSettingsMenu = (props: Props) => {
     const intl = useIntl()
     const me = useAppSelector<IUser|null>(getMe)
     const currentTeam = useAppSelector<Team|null>(getCurrentTeam)
+    const currentBoard = useAppSelector<Board|null>(getCurrentBoard)
     const dispatch = useAppDispatch()
 
     const [randomIcons, setRandomIcons] = useState(UserSettings.prefillRandomIcons)
@@ -66,7 +69,11 @@ const GlobalHeaderSettingsMenu = (props: Props) => {
                                     name={i.displayName}
                                     onClick={() => {
                                         TelemetryClient.trackEvent(TelemetryCategory, i.telemetryName)
-                                        window.open(i.href)
+                                        if (i.id === 'csv') {
+                                            Archiver.importCSV(currentBoard || undefined)
+                                        } else {
+                                            window.open(i.href)
+                                        }
                                     }}
                                 />
                             ))

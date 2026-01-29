@@ -19,6 +19,8 @@ import MenuWrapper from '../../widgets/menuWrapper'
 import {useAppDispatch, useAppSelector} from '../../store/hooks'
 import {storeLanguage} from '../../store/language'
 import {getCurrentTeam, Team} from '../../store/teams'
+import {getCurrentBoard} from '../../store/boards'
+import {Board} from '../../blocks/board'
 import {UserSettings} from '../../userSettings'
 
 import './sidebarSettingsMenu.scss'
@@ -35,6 +37,7 @@ const SidebarSettingsMenu = (props: Props) => {
     const intl = useIntl()
     const dispatch = useAppDispatch()
     const currentTeam = useAppSelector<Team|null>(getCurrentTeam)
+    const currentBoard = useAppSelector<Board|null>(getCurrentBoard)
 
     // we need this as the sidebar doesn't always need to re-render
     // on theme change. This can cause props and the actual
@@ -106,7 +109,11 @@ const SidebarSettingsMenu = (props: Props) => {
                                     name={i.displayName}
                                     onClick={() => {
                                         TelemetryClient.trackEvent(TelemetryCategory, i.telemetryName)
-                                        window.open(i.href)
+                                        if (i.id === 'csv') {
+                                            Archiver.importCSV(currentBoard || undefined)
+                                        } else {
+                                            window.open(i.href)
+                                        }
                                     }}
                                 />
                             ))

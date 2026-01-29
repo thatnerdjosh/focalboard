@@ -40,6 +40,7 @@ export const TelemetryActions = {
     ImportNotion: 'settings_importNotion',
     ImportJira: 'settings_importJira',
     ImportTodoist: 'settings_importTodoist',
+    ImportCSV: 'settings_importCSV',
     ExportArchive: 'settings_exportArchive',
     StartTour: 'welcomeScreen_startTour',
     SkipTour: 'welcomeScreen_skipTour',
